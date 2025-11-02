@@ -15,7 +15,6 @@ const loginSchema = z.object({
 
 const Login = () => {
   const navigate = useNavigate();
-
   const {
     register,
     handleSubmit,
@@ -28,9 +27,9 @@ const Login = () => {
   const onSubmit = async (data) => {
     try {
       const response = await login(data);
-
       if (response.success) {
         toast.success("Login successful!");
+        localStorage.setItem("token", response.authenticationKey);
         reset();
         navigate("/");
       } else {
@@ -42,13 +41,13 @@ const Login = () => {
   };
 
   return (
-    <div className="flex justify-center min-h-screen">
-      <div className="w-full max-w-md">
-        <h2 className="text-3xl font-semibold mb-2 text-[#161616]">
+    <div className="flex items-center justify-center min-h-screen bg-gray-50 px-4">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
+        <h2 className="text-3xl font-semibold mb-2 text-gray-900 text-center">
           Welcome Back
         </h2>
-        <p className="text-gray-500 mb-8">
-          Enter your credentials to log in to your account
+        <p className="text-gray-500 mb-8 text-center">
+          Enter your credentials to log in
         </p>
 
         <form
@@ -57,7 +56,7 @@ const Login = () => {
           noValidate
         >
           <div>
-            <label className="text-lg font-medium text-[#161616]">
+            <label className="text-sm font-medium text-gray-700">
               E-mail Address
             </label>
             <Input
@@ -66,12 +65,14 @@ const Login = () => {
               {...register("email")}
             />
             {errors.email && (
-              <p className="text-sm text-red-500">{errors.email.message}</p>
+              <p className="text-sm text-red-500 mt-1">
+                {errors.email.message}
+              </p>
             )}
           </div>
 
           <div>
-            <label className="text-lg font-medium text-[#161616]">
+            <label className="text-sm font-medium text-gray-700">
               Password
             </label>
             <Input
@@ -80,20 +81,22 @@ const Login = () => {
               {...register("password")}
             />
             {errors.password && (
-              <p className="text-sm text-red-500">{errors.password.message}</p>
+              <p className="text-sm text-red-500 mt-1">
+                {errors.password.message}
+              </p>
             )}
           </div>
 
-          <Button className="py-5" disabled={isSubmitting} type="submit">
+          <Button className="w-full py-5" disabled={isSubmitting} type="submit">
             {isSubmitting ? "Logging in..." : "Log In"}
           </Button>
         </form>
 
-        <p className="text-sm mt-6 font-medium text-[#161616]">
+        <p className="text-sm mt-6 text-center text-gray-600">
           Don’t have an account?{" "}
           <span
             onClick={() => navigate("/register")}
-            className="cursor-pointer hover:underline"
+            className="text-blue-600 font-medium cursor-pointer hover:underline"
           >
             Sign Up
           </span>

@@ -6,7 +6,7 @@ const MainLayout = () => {
   return (
     <div>
       <Navbar />
-      <div>
+      <div className="mt-10">
         <Outlet />
       </div>
     </div>

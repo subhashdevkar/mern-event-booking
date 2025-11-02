@@ -13,9 +13,9 @@ const Home = () => {
     getEvents();
   }, []);
   return (
-    <div>
-      <div>
-        {events.length &&
+    <div className="container">
+      <div className="flex flex-wrap gap-5">
+        {events.length > 0 ? (
           events.map((item) => (
             <EventCard
               key={item._id}
@@ -23,11 +23,13 @@ const Home = () => {
               description={item.description}
               date={item.date}
               totalSeats={item.totalSeats}
-              bookedSeats={item.bookedSeats}
               location={item.location}
               id={item._id}
             />
-          ))}
+          ))
+        ) : (
+          <p>No Event Found</p>
+        )}
       </div>
     </div>
   );

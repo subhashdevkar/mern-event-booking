@@ -11,7 +11,7 @@ import { register as registerApi } from "@/services/authApi";
 const registerSchema = z
   .object({
     name: z.string().min(1, "Name is required"),
-    email: z.string().min(1, "Email is required").email("Invalid email format"),
+    email: z.email("Invalid email format"),
     password: z.string().min(8, "Password must be at least 8 characters long"),
     confirmPassword: z.string().min(1, "Confirm password is required"),
   })
@@ -22,7 +22,6 @@ const registerSchema = z
 
 const Register = () => {
   const navigate = useNavigate();
-
   const {
     register,
     handleSubmit,
@@ -35,7 +34,6 @@ const Register = () => {
   const onSubmit = async (data) => {
     try {
       const response = await registerApi(data);
-
       if (response.success) {
         toast.success("Registration successful!");
         reset();
@@ -49,13 +47,13 @@ const Register = () => {
   };
 
   return (
-    <div className="flex justify-center min-h-screen">
-      <div className="w-full max-w-md ">
-        <h2 className="text-3xl font-semibold mb-2 text-[#161616]">
+    <div className="flex items-center justify-center min-h-screen bg-gray-50 px-4">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
+        <h2 className="text-3xl font-semibold mb-2 text-gray-900 text-center">
           Get Started Now
         </h2>
-        <p className="text-gray-500 mb-8">
-          Enter your credentials to make your account
+        <p className="text-gray-500 mb-8 text-center">
+          Enter your credentials to create your account
         </p>
 
         <form
@@ -63,71 +61,62 @@ const Register = () => {
           onSubmit={handleSubmit(onSubmit)}
           noValidate
         >
-          <div>
-            <label className="text-lg font-medium text-[#161616]">Name</label>
-            <Input type="text" placeholder="Enter name" {...register("name")} />
-            {errors.name && (
-              <p className="text-sm text-red-500">{errors.name.message}</p>
-            )}
-          </div>
+          {[
+            {
+              label: "Name",
+              type: "text",
+              field: "name",
+              placeholder: "Enter name",
+            },
+            {
+              label: "E-mail Address",
+              type: "email",
+              field: "email",
+              placeholder: "youremail@company.com",
+            },
+            {
+              label: "Password",
+              type: "password",
+              field: "password",
+              placeholder: "minimum 8 characters",
+            },
+            {
+              label: "Re-enter Password",
+              type: "password",
+              field: "confirmPassword",
+              placeholder: "confirm password",
+            },
+          ].map(({ label, type, field, placeholder }) => (
+            <div key={field}>
+              <label className="text-sm font-medium text-gray-700">
+                {label}
+              </label>
+              <Input
+                type={type}
+                placeholder={placeholder}
+                {...register(field)}
+              />
+              {errors[field] && (
+                <p className="text-sm text-red-500 mt-1">
+                  {errors[field].message}
+                </p>
+              )}
+            </div>
+          ))}
 
-          <div>
-            <label className="text-lg font-medium text-[#161616]">
-              E-mail Address
-            </label>
-            <Input
-              type="email"
-              placeholder="youremail@company.com"
-              {...register("email")}
-            />
-            {errors.email && (
-              <p className="text-sm text-red-500">{errors.email.message}</p>
-            )}
-          </div>
-
-          <div>
-            <label className="text-lg font-medium text-[#161616]">
-              Password
-            </label>
-            <Input
-              type="password"
-              placeholder="minimum 8 characters"
-              {...register("password")}
-            />
-            {errors.password && (
-              <p className="text-sm text-red-500">{errors.password.message}</p>
-            )}
-          </div>
-
-          <div>
-            <label className="text-lg font-medium text-[#161616]">
-              Re-enter Password
-            </label>
-            <Input
-              type="password"
-              placeholder="minimum 8 characters"
-              {...register("confirmPassword")}
-            />
-            {errors.confirmPassword && (
-              <p className="text-sm text-red-500">
-                {errors.confirmPassword.message}
-              </p>
-            )}
-          </div>
-
-          <Button className="py-5" disabled={isSubmitting} type="submit">
+          <Button className="w-full py-5" disabled={isSubmitting} type="submit">
             {isSubmitting ? "Signing Up..." : "Sign Up"}
           </Button>
         </form>
 
-        <p className="text-sm mt-6 font-medium text-[#161616]">
+        <p className="text-sm mt-6 text-center text-gray-600">
           Have an account?{" "}
-          <a
+          <span
             onClick={() => navigate("/login")}
-            className="cursor-pointer hover:underline"
+            className="text-blue-600 font-medium cursor-pointer hover:underline"
           >
             Log in
-          </a>
+          </span>
         </p>
       </div>
     </div>

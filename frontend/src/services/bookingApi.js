@@ -11,7 +11,7 @@ export const createBooking = async (bookingData) => {
 
 export const getUserBookings = async () => {
   try {
-    const response = await axiosInstance.get("/bookings/user");
+    const response = await axiosInstance.get("/booking");
     return response.data;
   } catch (error) {
     throw error.response?.data || { message: "Something went wrong" };
